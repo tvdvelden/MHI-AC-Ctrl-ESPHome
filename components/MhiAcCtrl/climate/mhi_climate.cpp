@@ -218,6 +218,8 @@ void MhiClimate::update_status(ACStatus status, int value) {
         ESP_LOGI(TAG, "Remote setpoint change detected. Updating target to %.1f", ac_setpoint);
         this->target_temperature = ac_setpoint;
         this->temperature_offset_ = 0.0;
+        // Also clear the platform's copy, otherwise it is still added to every external room temperature.
+        this->platform_->set_offset(0.0f);
         this->publish_state();
         break;
     }
